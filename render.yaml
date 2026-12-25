@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dava-portfolio-bot
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DB_PATH
+        value: /app/data/portfolio.db

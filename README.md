@@ -112,6 +112,12 @@ ADMIN_IDS=123456789,987654321
 | `🖼 Rasmlar albomlari` / `🎬 Videolar` / `📦 APK fayllar` | Filter projects that include galleries, videos, or APKs |
 | `⚙️ Admin panel` | View configured admin IDs and database counters |
 
+## 24/7 Cloud Deployment
+
+Ready-to-deploy configs are included for **Railway** (`railway.toml`), **Fly.io** (`fly.toml` with persistent `/app/data` volume), **Render** (`render.yaml`), and **Docker** (`Dockerfile`). When the `PORT` environment variable is set, `bot.py` automatically exposes a lightweight HTTP `/health` endpoint alongside aiogram polling.
+
+- Step-by-step cloud setup guide: [DEPLOY_UZ.md](DEPLOY_UZ.md)
+
 ## Development & Tests
 
 Run the automated test suite (covers config parsing, URL/version validators, HTML escaping, and async SQLite CRUD + foreign-key cascade deletion):

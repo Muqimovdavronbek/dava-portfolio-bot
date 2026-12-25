@@ -104,6 +104,12 @@ SELECT project_id, file_id, sort_order FROM project_images;
 .exit
 ```
 
+## 24/7 Serverga (Cloud) joylash
+
+Kompyuterni ochiq qoldirmasdan botni 24/7 ishlatish uchun loyihaga `Dockerfile`, `railway.toml`, `fly.toml`, `render.yaml` va avtomatik `/health` tekshiruvi qo‘shilgan.
+
+To‘liq bosqichma-bosqich yo‘riqnoma: [DEPLOY_UZ.md](DEPLOY_UZ.md)
+
 ## Testlarni ishga tushirish
 
 ```bash

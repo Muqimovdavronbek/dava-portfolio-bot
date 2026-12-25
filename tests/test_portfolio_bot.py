@@ -166,5 +166,27 @@ class DatabaseTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(stats_after, {"projects": 1, "apks": 0, "videos": 0, "images": 1})
 
 
+class HealthServerTests(unittest.IsolatedAsyncioTestCase):
+    async def test_health_server_returns_200_ok(self) -> None:
+        import asyncio
+
+        from services.health import start_health_server
+
+        server = await start_health_server(port=0, host="127.0.0.1")
+        try:
+            port = server.sockets[0].getsockname()[1]
+            reader, writer = await asyncio.open_connection("127.0.0.1", port)
+            writer.write(b"GET /health HTTP/1.1\r\nHost: localhost\r\n\r\n")
+            await writer.drain()
+            raw = await reader.read(1024)
+            writer.close()
+            await writer.wait_closed()
+            self.assertIn(b"HTTP/1.1 200 OK", raw)
+            self.assertTrue(raw.endswith(b"OK\n"))
+        finally:
+            server.close()
+            await server.wait_closed()
+
+
 if __name__ == "__main__":
     unittest.main()
